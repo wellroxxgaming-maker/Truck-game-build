@@ -1,105 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>WellRoxx Truck Sim - Base</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
-    body, html { width: 100%; height: 100%; overflow: hidden; background: #000; }
-    #game-canvas { width: 100vw; height: 100vh; display: block; }
-
-    #settings-btn {
-      position: fixed; top: 15px; right: 15px; z-index: 20;
-      background: rgba(20, 20, 20, 0.75); color: #fff; border: 1px solid #555;
-      padding: 8px 14px; border-radius: 6px; font-size: 13px; cursor: pointer;
-    }
-    #graphics-panel {
-      position: fixed; top: 55px; right: 15px; width: 220px; z-index: 20;
-      background: rgba(15, 15, 15, 0.82); backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.2); border-radius: 8px;
-      padding: 12px; color: #fff; font-size: 11px; letter-spacing: 0.5px;
-    }
-    .slider-row { margin-bottom: 10px; }
-    .slider-row label { display: flex; justify-content: space-between; margin-bottom: 4px; font-weight: bold; }
-    .slider-row input[type=range] { width: 100%; accent-color: #ffcc00; }
-
-    #controls {
-      position: fixed; bottom: 20px; left: 20px; z-index: 15;
-      display: flex; gap: 10px;
-    }
-    .ctrl-btn {
-      width: 56px; height: 56px; border-radius: 50%;
-      background: rgba(20, 20, 20, 0.6); border: 1.5px solid rgba(255,255,255,0.5);
-      color: #fff; font-size: 18px; font-weight: bold; touch-action: none;
-    }
-    #tv-btn {
-      position: fixed; bottom: 20px; right: 20px; z-index: 15;
-      background: #cc0000; color: #fff; border: none; padding: 12px 18px;
-      border-radius: 8px; font-weight: bold; font-size: 13px;
-    }
-
-    #tv-modal {
-      display: none; position: fixed; inset: 5%; z-index: 50;
-      background: #111; border: 4px solid #333; border-radius: 12px;
-      flex-direction: column; overflow: hidden; box-shadow: 0 0 40px rgba(0,0,0,0.9);
-    }
-    #tv-header {
-      background: #222; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; color: #fff;
-    }
-    #tv-frame { width: 100%; flex: 1; border: none; background: #000; }
-    #hud-info {
-      position: fixed; top: 15px; left: 15px; z-index: 15;
-      background: rgba(0,0,0,0.6); color: #ffcc00; padding: 6px 12px; border-radius: 6px; font-size: 12px;
-    }
-  </style>
-</head>
-<body>
-  <canvas id="game-canvas"></canvas>
-
-  <div id="hud-info">Chunk: 0 | Pos: 0m | Speed: 0 km/h</div>
-
-  <button id="settings-btn">⚙️ Graphics</button>
-  <div id="graphics-panel">
-    <div class="slider-row">
-      <label><span>BRIGHTNESS</span><span id="val-bright">1.0</span></label>
-      <input type="range" id="s-bright" min="0.5" max="1.6" step="0.05" value="1.0">
-    </div>
-    <div class="slider-row">
-      <label><span>CONTRAST</span><span id="val-contrast">1.08</span></label>
-      <input type="range" id="s-contrast" min="0.6" max="1.6" step="0.05" value="1.08">
-    </div>
-    <div class="slider-row">
-      <label><span>SATURATION</span><span id="val-sat">1.15</span></label>
-      <input type="range" id="s-sat" min="0.0" max="2.0" step="0.05" value="1.15">
-    </div>
-    <div class="slider-row">
-      <label><span>SHARPNESS</span><span id="val-sharp">0.3</span></label>
-      <input type="range" id="s-sharp" min="0.0" max="1.5" step="0.05" value="0.3">
-    </div>
-    <div class="slider-row">
-      <label><span>CLARITY</span><span id="val-clarity">0.4</span></label>
-      <input type="range" id="s-clarity" min="0.0" max="1.5" step="0.05" value="0.4">
-    </div>
-  </div>
-
-  <div id="controls">
-    <button class="ctrl-btn" id="btn-left">◀</button>
-    <button class="ctrl-btn" id="btn-right">▶</button>
-    <button class="ctrl-btn" id="btn-gas">▲</button>
-    <button class="ctrl-btn" id="btn-brake">▼</button>
-  </div>
-
-  <button id="tv-btn">📺 Home TV (YouTube)</button>
-
-  <div id="tv-modal">
-    <div id="tv-header">
-      <span>🏠 Home Smart TV — YouTube</span>
-      <button onclick="toggleTV()" style="background:#cc0000;color:#fff;border:none;padding:6px 12px;border-radius:4px;">Close TV</button>
-    </div>
-    <iframe id="tv-frame" src="https://m.youtube.com" allow="autoplay; encrypted-media; fullscreen"></iframe>
-  </div>
-
-  <script type="module" src="scene.js"></script>
-</body>
-</html>
+{
+  "appId": "com.wellroxx.trucksim",
+  "appName": "WellRoxx Truck Sim",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}
